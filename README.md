@@ -1,14 +1,10 @@
-
 # CV-01 — Real-Time Object Detection
 
-A lightweight computer vision application for detecting
-and labeling objects in videos and webcam streams using
-OpenCV and pretrained YOLO26.
+A lightweight computer vision application for detecting and labeling objects in videos and webcam streams using OpenCV and pretrained YOLO26.
 
 ## Overview
 
-CV-01 demonstrates a complete object detection pipeline
-using modern Python tools and a clean, maintainable architecture.
+CV-01 demonstrates a complete object detection pipeline using modern Python tools and a clean, maintainable architecture.
 
 ### Features
 
@@ -31,59 +27,81 @@ using modern Python tools and a clean, maintainable architecture.
 - NumPy
 - Streamlit
 - uv
+- Hatchling
 - pytest
+- pytest-cov
 - Ruff
 - mypy
 
 ## Requirements
 
 - Python 3.14
-- uv
-- WSL 2 Ubuntu or compatible Linux environment
-- NVIDIA GPU and compatible driver for CUDA acceleration
+- [uv](https://docs.astral.sh/uv/)
+- WSL 2 Ubuntu or a compatible Linux environment
+- NVIDIA GPU and compatible driver for CUDA acceleration (optional)
 - Internet access for initial dependency and model downloads
 
 CPU inference is supported as a fallback.
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/aadhi23e/cv-01-real-time-object-detection.git
 cd cv-01-real-time-object-detection
 ```
 
-Create the environment:
+### 2. Create the virtual environment
 
 ```bash
 uv venv --python 3.14
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 uv sync --locked
 ```
 
-Activate the environment:
+This installs the project dependencies and development tools from the lockfile.
+
+### 4. Download the YOLO26n model
+
+The pretrained weights are not included in the Git repository.
+
+Run:
 
 ```bash
-source .venv/bin/activate
+uv run python scripts/model_download.py
 ```
 
+The model should be available at:
+
+```text
+models/
+└── yolo26n.pt
+```
+
+Model weights are kept locally and excluded from Git.
+
 ## GPU Verification
+
+Check whether PyTorch can access CUDA:
 
 ```bash
 uv run python -c "
 import torch
+
 print('PyTorch:', torch.__version__)
-print('CUDA:', torch.cuda.is_available())
+print('CUDA available:', torch.cuda.is_available())
 
 if torch.cuda.is_available():
-    print(torch.cuda.get_device_name(0))
+    print('GPU:', torch.cuda.get_device_name(0))
 "
 ```
+
+If CUDA is unavailable, the application can use CPU inference.
 
 ## Run the Application
 
@@ -91,7 +109,7 @@ if torch.cuda.is_available():
 uv run streamlit run app/main.py
 ```
 
-Open:
+Open the application:
 
 http://localhost:8501
 
@@ -159,6 +177,7 @@ app/
 └── main.py
 
 tests/
+scripts/
 models/
 sample_videos/
 docs/
@@ -195,9 +214,6 @@ See [Summary.md](Summary.md).
 
 ## License
 
-This project is intended as an educational and portfolio
-project.
+This project is intended as an educational and portfolio project.
 
-The Ultralytics package and pretrained model weights have
-their own licensing terms. Review the applicable license
-before redistribution or commercial use.
+The Ultralytics package and pretrained model weights have their own licensing terms. Review the applicable license before redistribution or commercial use.
