@@ -1,4 +1,3 @@
-
 import cv2
 import numpy as np
 
@@ -15,7 +14,11 @@ def get_class_color(class_id: int) -> tuple[int, int, int]:
         cv2.COLOR_HSV2BGR,
     )[0, 0]
 
-    return tuple(int(channel) for channel in color)
+    return (
+        int(color[0]),
+        int(color[1]),
+        int(color[2]),
+    )
 
 
 def annotate_frame(
@@ -46,10 +49,7 @@ def annotate_frame(
             2,
         )
 
-        label = (
-            f"{detection.class_name} "
-            f"{detection.confidence:.2f}"
-        )
+        label = f"{detection.class_name} {detection.confidence:.2f}"
 
         font = cv2.FONT_HERSHEY_SIMPLEX
         font_scale = 0.6
