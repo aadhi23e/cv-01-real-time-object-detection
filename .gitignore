@@ -30,8 +30,11 @@ models/*.engine
 models/*.torchscript
 
 # Video and image datasets
-sample_videos/*
-!sample_videos/.gitkeep
+samples/*
+# !samples/.gitkeep
+
+# Generated video outputs
+runs/
 
 # Generated files
 *.log

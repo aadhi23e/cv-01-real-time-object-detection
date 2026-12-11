@@ -1,9 +1,10 @@
 from pathlib import Path
-from typing import Protocol
+from typing import Protocol, cast
 
 import numpy as np
 import torch
-from ultralytics import YOLO
+from ultralytics import YOLO  # type: ignore[attr-defined]
+from ultralytics.engine.results import Results
 
 from app.schemas.detection import Detection
 
@@ -65,7 +66,7 @@ class YOLODetector:
 
         resolved_device = self.resolve_device(device)
 
-        results = self._model.predict(
+        raw_results = self._model.predict(
             source=image,
             conf=confidence,
             imgsz=image_size,
@@ -73,27 +74,30 @@ class YOLODetector:
             verbose=False,
         )
 
+        results = cast(list[Results], raw_results)
         detections: list[Detection] = []
 
         for result in results:
-            if result.boxes is None:
+            boxes = result.boxes
+
+            if boxes is None:
                 continue
 
-            for box in result.boxes:
-                class_id = int(box.cls.item())
+            for index in range(len(boxes)):
+                class_id = int(boxes.cls[index].item())
                 class_name = result.names[class_id]
 
-                x1, y1, x2, y2 = (float(value) for value in box.xyxy[0].tolist())
+                coordinates = boxes.xyxy[index]
 
                 detections.append(
                     Detection(
                         class_id=class_id,
                         class_name=class_name,
-                        confidence=float(box.conf.item()),
-                        x1=x1,
-                        y1=y1,
-                        x2=x2,
-                        y2=y2,
+                        confidence=float(boxes.conf[index].item()),
+                        x1=float(coordinates[0].item()),
+                        y1=float(coordinates[1].item()),
+                        x2=float(coordinates[2].item()),
+                        y2=float(coordinates[3].item()),
                     )
                 )
 

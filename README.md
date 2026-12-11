@@ -179,7 +179,7 @@ app/
 tests/
 scripts/
 models/
-sample_videos/
+samples/
 docs/
 ```
 

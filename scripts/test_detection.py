@@ -51,12 +51,12 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    """
-    uv run python scripts/test_detection.py /path/to/your/image.jpg
-    uv run python scripts/test_detection.py /path/to/your/image.jpg --device cuda
-    uv run python scripts/test_detection.py /path/to/your/image.jpg --device cpu
+    # """
+    # uv run python scripts/test_detection.py /path/to/your/image.jpg
+    # uv run python scripts/test_detection.py /path/to/your/image.jpg --device cuda
+    # uv run python scripts/test_detection.py /path/to/your/image.jpg --device cpu
 
-    # use this
-    uv run python scripts/test_detection.py sample_videos/images/image.png
-    """
+    # # use this
+    # uv run python scripts/test_detection.py samples/images/image.png
+    # """
     main()

@@ -202,7 +202,7 @@ app/
 
 tests/
 models/
-sample_videos/
+samples/
 docs/
 .streamlit/
 
