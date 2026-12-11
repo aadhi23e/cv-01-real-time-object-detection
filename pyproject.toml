@@ -15,6 +15,7 @@ dependencies = [
     "torch>=2.15.0",
     "torchvision>=0.20",
     "yt-dlp>=2026.12.6",
+    "streamlit-webrtc>=0.79.1",
 ]
 
 [dependency-groups]

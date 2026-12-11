@@ -166,7 +166,10 @@ def run_dashboard() -> None:
             st.warning("Video detection is currently unavailable.")
 
     elif mode == "Webcam":
-        render_webcam_page()
+        if detection_service is not None:
+            render_webcam_page(settings, detection_service)
+        else:
+            st.warning("Webcam detection is currently unavailable.")
 
 
 if __name__ == "__main__":
