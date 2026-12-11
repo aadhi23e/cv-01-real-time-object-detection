@@ -1,0 +1,53 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Testing and coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Model weights
+models/*.pt
+models/*.onnx
+models/*.engine
+models/*.torchscript
+
+# Video and image datasets
+sample_videos/*
+!sample_videos/.gitkeep
+
+# Generated files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+docs/bug.md
