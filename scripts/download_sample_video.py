@@ -1,4 +1,3 @@
-
 from pathlib import Path
 from urllib.request import urlretrieve
 
@@ -8,44 +7,34 @@ BASE_URL = "https://raw.githubusercontent.com"
 
 VIDEO_FILES = {
     "landscape-1080p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-landscape-1080p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-landscape-1080p.mp4"
     ),
     "landscape-720p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-landscape-720p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-landscape-720p.mp4"
     ),
     "landscape-480p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-landscape-480p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-landscape-480p.mp4"
     ),
     "landscape-720p.webm": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-landscape-720p.webm"
+        "vibeappspro/dummy-data/main/videos/sample-video-landscape-720p.webm"
     ),
     "landscape-720p.mov": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-landscape-720p.mov"
+        "vibeappspro/dummy-data/main/videos/sample-video-landscape-720p.mov"
     ),
     "portrait-1080p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-portrait-1080p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-portrait-1080p.mp4"
     ),
     "portrait-720p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-portrait-720p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-portrait-720p.mp4"
     ),
     "portrait-480p.mp4": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-portrait-480p.mp4"
+        "vibeappspro/dummy-data/main/videos/sample-video-portrait-480p.mp4"
     ),
     "portrait-720p.webm": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-portrait-720p.webm"
+        "vibeappspro/dummy-data/main/videos/sample-video-portrait-720p.webm"
     ),
     "portrait-720p.mov": (
-        "vibeappspro/dummy-data/main/videos/"
-        "sample-video-portrait-720p.mov"
+        "vibeappspro/dummy-data/main/videos/sample-video-portrait-720p.mov"
     ),
 }
 
@@ -74,9 +63,7 @@ def download_file(url: str, destination: Path) -> bool:
         print(f"Already exists: {destination.name}")
         return True
 
-    temporary_path = destination.with_suffix(
-        destination.suffix + ".part"
-    )
+    temporary_path = destination.with_suffix(destination.suffix + ".part")
 
     try:
         print(f"Downloading: {destination.name}")
